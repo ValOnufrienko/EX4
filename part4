@@ -1,0 +1,37 @@
+def caesar_cipher():
+    # Отримуємо вхідні дані від користувача
+    message = input("Введіть повідомлення: ")
+    try:
+        shift = int(input("Введіть зсув (ціле число): "))
+    except ValueError:
+        print("Помилка: Зсув має бути цілим числом.")
+        return
+
+    encrypted_message = ""
+
+    for char in message:
+        # Перевіряємо, чи є символ літерою
+        if char.isalpha():
+            # Визначаємо код першої літери алфавіту (базу)
+            # 65 для 'A' (великі), 97 для 'a' (малі)
+            start = ord('A') if char.isupper() else ord('a')
+
+            # Основна формула шифрування:
+            # 1. (ord(char) - start) -> перетворює літеру в індекс 0-25 (A=0, B=1...)
+            # 2. + shift -> додає зсув
+            # 3. % 26 -> гарантує циклічність (після Z йде A). Це також працює для від'ємних чисел.
+            # 4. + start -> повертає індекс назад у таблицю ASCII
+            new_char_code = (ord(char) - start + shift) % 26 + start
+            
+            # Додаємо змінений символ до результату
+            encrypted_message += chr(new_char_code)
+        else:
+            # Якщо це не літера (пробіл, цифра, знак), залишаємо без змін
+            encrypted_message += char
+
+    print("-" * 30)
+    print(f"Зашифроване повідомлення: {encrypted_message}")
+
+# Запуск програми
+if __name__ == "__main__":
+    caesar_cipher()
